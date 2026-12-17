@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f6f52">
+<title>헬스장 회원권 1회당 실제 비용 계산기 | 연회원 손익분기·중도 환불</title>
+<meta name="description" content="헬스장 회원권, 실제로 한 번 갈 때마다 얼마를 내고 있을까요? 1회당 비용, 일일권 대비 손익분기 횟수, 일일권으로 다녔을 때 비용, 중도 해지 예상 환불액까지 계산해요.">
+<link rel="canonical" href="https://donghyun8101.github.io/fit/gym-cost/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="헬스장 회원권 1회당 실제 비용 계산기">
+<meta property="og:description" content="연회원 끊고 몇 번 갔어요? 한 번 갈 때 진짜 얼마인지 10초 만에 확인">
+<meta property="og:url" content="https://donghyun8101.github.io/fit/gym-cost/">
+<style>
+  :root{
+    --ink:#12211b; --ink2:#43574d; --mint:#eaf6ef; --line:#e0ebe4;
+    --green:#2f6f52; --green2:#3f8a67; --warn:#b4552f; --warnbg:#fdf1ea;
+    --card:#ffffff; --bg:#f7fbf8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:15px; line-height:1.62; -webkit-text-size-adjust:100%;
+    padding:14px 12px 22px; word-break:keep-all;
+  }
+  .wrap{max-width:720px;margin:0 auto}
+  .eyebrow{margin:0 0 2px;font-size:12px;color:var(--green2);font-weight:700}
+  h1{margin:0 0 6px;font-size:21px;line-height:1.32;letter-spacing:-.02em}
+  .sub{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px;box-shadow:0 2px 10px rgba(24,58,42,.045)}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:560px){ .grid{grid-template-columns:1fr 1fr} .grid.three{grid-template-columns:1fr 1fr 1fr} }
+  label{display:block;font-size:13px;font-weight:700;color:var(--ink2)}
+  label .u{font-weight:500;color:#7b8f84}
+  input[type=number]{
+    width:100%;margin-top:5px;padding:11px 12px;font-size:16px;font-family:inherit;color:var(--ink);
+    border:1px solid #d9e6de;border-radius:11px;background:#fbfdfc;appearance:none;
+  }
+  input[type=number]:focus{outline:2px solid var(--green2);outline-offset:1px;background:#fff}
+  details{margin-top:11px;border-top:1px dashed var(--line);padding-top:10px}
+  summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--green);list-style:none;display:flex;align-items:center;gap:6px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"＋"}
+  details[open] summary::before{content:"－"}
+  details .grid{margin-top:10px}
+  button#go{
+    display:block;width:100%;margin-top:13px;padding:14px 16px;font-size:16.5px;font-weight:800;
+    color:#fff;background:var(--green);border:0;border-radius:13px;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 #245740;
+  }
+  button#go:active{transform:translateY(2px);box-shadow:0 1px 0 #245740}
+  .hint{margin:8px 2px 0;font-size:12px;color:#7b8f84}
+  #out[hidden]{display:none}
+  .kpi{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:560px){ .kpi{grid-template-columns:1fr 1fr} }
+  .box{border-radius:14px;padding:12px 13px;border:1px solid var(--line);background:#fbfdfc}
+  .box.mint{background:var(--mint);border-color:#cfe6d8}
+  .box .t{font-size:12px;font-weight:800;color:var(--green);margin:0 0 3px}
+  .box .v{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0}
+  .box .d{font-size:12.5px;color:var(--ink2);margin:4px 0 0}
+  .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;vertical-align:2px;margin-left:4px}
+  .tag.ok{background:#d9efe1;color:#24614a}
+  .tag.no{background:#fde8de;color:#a3492a}
+  .tag.mid{background:#eef2f6;color:#42566b}
+  .advice{margin:12px 0 0;padding:13px 14px;border-radius:14px;background:var(--mint);border:1px solid #cfe6d8}
+  .advice.warnbox{background:var(--warnbg);border-color:#f3d6c8}
+  .advice .h{font-size:12px;font-weight:800;color:var(--green);margin:0 0 5px}
+  .advice.warnbox .h{color:var(--warn)}
+  .advice p{margin:0;font-size:14px;line-height:1.68}
+  .advice p+p{margin-top:7px}
+  .advice b{background:linear-gradient(transparent 62%, #cfead9 62%);padding:0 1px}
+  .advice.warnbox b{background:linear-gradient(transparent 62%, #f7ddcd 62%)}
+  h2.sec{font-size:14px;font-weight:800;margin:2px 0 8px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--line)}
+  td:first-child{text-align:left}
+  thead td{background:var(--mint);font-weight:800;color:#2b5442;font-size:12.5px}
+  tr.on td{background:#fff8e8;font-weight:800}
+  .foot{margin:10px 2px 0;font-size:11.5px;line-height:1.6;color:#7b8f84}
+  .back{display:inline-block;margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--green);text-decoration:none}
+  @media(max-width:430px){
+    body{padding:10px 9px 16px}
+    .card{padding:12px}
+    h1{font-size:19px}
+    table{font-size:11.5px}
+    th,td{padding:6px 4px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/fit/">← 운동 가성비 계산기</a>
+  <p class="eyebrow">새해 운동 결심 전에 · 운동 가성비</p>
+  <h1>헬스장 회원권 1회당 실제 비용 계산기</h1>
+  <p class="sub">결제한 금액과 실제로 가는 횟수만 넣으면, 한 번 갈 때 진짜 얼마를 내는지와 일일권보다 이득인지 바로 나와요.</p>
+
+  <form class="card" id="f" autocomplete="off" onsubmit="return false">
+    <div class="grid three">
+      <label for="price">회원권 결제 금액 <span class="u">(만원)</span>
+        <input id="price" type="number" inputmode="decimal" min="0" step="1" value="60">
+      </label>
+      <label for="months">회원권 기간 <span class="u">(개월)</span>
+        <input id="months" type="number" inputmode="numeric" min="1" step="1" value="12">
+      </label>
+      <label for="perweek">실제로 가는 횟수 <span class="u">(주당)</span>
+        <input id="perweek" type="number" inputmode="decimal" min="0" step="0.5" value="0.5">
+      </label>
+    </div>
+
+    <details open>
+      <summary>비교 기준 · 중도 해지</summary>
+      <div class="grid three">
+        <label for="daypass">일일권 가격 <span class="u">(만원)</span>
+          <input id="daypass" type="number" inputmode="decimal" min="0" step="0.1" value="1.5">
+        </label>
+        <label for="monthly">월 단위 등록 가격 <span class="u">(만원/월)</span>
+          <input id="monthly" type="number" inputmode="decimal" min="0" step="0.5" value="8">
+        </label>
+        <label for="used">지금까지 지난 기간 <span class="u">(개월)</span>
+          <input id="used" type="number" inputmode="decimal" min="0" step="0.5" value="3">
+        </label>
+      </div>
+    </details>
+
+    <button type="button" id="go">내 1회당 비용 계산하기</button>
+    <p class="hint">예시 숫자가 채워져 있어요. 내 값으로 바꾸면 바로 다시 계산돼요. 금액은 만원 단위예요.</p>
+  </form>
+
+  <section id="out" hidden aria-live="polite">
+    <div class="card">
+      <div class="kpi">
+        <div class="box mint"><p class="t">한 번 갈 때 실제 비용</p><p class="v" id="k1">-</p><p class="d" id="k1d"></p></div>
+        <div class="box"><p class="t">일일권보다 이득이 되려면</p><p class="v" id="k2">-</p><p class="d" id="k2d"></p></div>
+        <div class="box"><p class="t">지금 그만두면 예상 환불액</p><p class="v" id="k3">-</p><p class="d" id="k3d"></p></div>
+        <div class="box mint"><p class="t">일일권으로 다녔다면</p><p class="v" id="k4">-</p><p class="d" id="k4d"></p></div>
+      </div>
+      <div class="advice" id="advice">
+        <p class="h" id="advh">이 숫자에서 봐야 할 것</p>
+        <p id="adv1"></p>
+        <p id="adv2"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">주당 몇 번 가느냐에 따라 1회당 비용</h2>
+      <table>
+        <thead><tr><td>주당 횟수</td><td>기간 내 총 횟수</td><td>1회당 비용</td><td>일일권 대비</td></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p class="foot">한 달을 4.345주로 보고 계산했어요. 실제로는 명절·출장·아픈 날 때문에 계획보다 적게 가는 경우가 많아요.</p>
+      <p class="foot">중도 해지 환불액은 공정거래위원회 소비자분쟁해결기준(체육시설업)의 원칙인 <b>“이용한 기간만큼의 금액 + 총 결제금액의 10% 위약금”을 뺀 나머지</b>로 추정했어요. 많은 헬스장이 할인가가 아닌 <b>월 정가</b>로 이용 기간 금액을 계산하기 때문에 두 가지를 모두 보여 드려요. 실제 환불액은 계약서 조건에 따라 달라질 수 있어요.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var MAN = 10000, WEEKS_PER_MONTH = 4.345;
+  var $ = function(id){ return document.getElementById(id); };
+  function num(id){ var n = parseFloat(($(id).value || "").replace(/[^0-9.]/g, "")); return (isNaN(n) || n < 0) ? 0 : n; }
+  function won(n){
+    n = Math.round(n);
+    if (Math.abs(n) >= MAN){ var v = Math.round(n / MAN * 10) / 10; return v.toLocaleString("ko-KR") + "만원"; }
+    return n.toLocaleString("ko-KR") + "원";
+  }
+  function oneDec(n){ return (Math.round(n * 10) / 10).toLocaleString("ko-KR"); }
+
+  function render(){
+    var price = num("price") * MAN, months = Math.max(1, num("months")), perweek = num("perweek");
+    var daypass = num("daypass") * MAN, monthly = num("monthly") * MAN;
+    var used = Math.min(num("used"), months);
+
+    var visits = perweek * WEEKS_PER_MONTH * months;
+    var perVisit = visits > 0 ? price / visits : Infinity;
+    var breakEvenVisits = daypass > 0 ? price / daypass : 0;
+    var breakEvenWeek = breakEvenVisits / (WEEKS_PER_MONTH * months);
+    var dayTotal = visits * daypass;             // 일일권으로 갔으면 낼 돈
+    var waste = Math.max(0, price - dayTotal);    // 일일권보다 더 낸 돈
+
+    // KPI 1
+    if (visits <= 0){
+      $("k1").textContent = "계산 불가";
+      $("k1d").innerHTML = "주당 횟수가 0이면 결제 금액 전체가 그대로 버려지는 돈이에요.";
+    } else {
+      var tag = daypass > 0 ? (perVisit <= daypass ? "<span class='tag ok'>일일권보다 저렴</span>" : "<span class='tag no'>일일권보다 비쌈</span>") : "";
+      $("k1").innerHTML = won(perVisit) + tag;
+      $("k1d").innerHTML = months + "개월 동안 약 " + Math.round(visits) + "번 가는 셈이에요.";
+    }
+
+    // KPI 2
+    if (daypass > 0){
+      $("k2").textContent = "주 " + oneDec(breakEvenWeek) + "회 이상";
+      $("k2d").innerHTML = "기간 안에 총 " + Math.ceil(breakEvenVisits) + "번 넘게 가야 일일권(" + won(daypass) + ")보다 싸져요.";
+    } else {
+      $("k2").textContent = "-";
+      $("k2d").textContent = "일일권 가격을 넣으면 손익분기 횟수를 알려 드려요.";
+    }
+
+    // KPI 3 환불
+    var penalty = price * 0.1;
+    var usedProrata = price * used / months;
+    var refundA = Math.max(0, price - usedProrata - penalty);
+    var refundB = monthly > 0 ? Math.max(0, price - monthly * used - penalty) : refundA;
+    if (used >= months){
+      $("k3").textContent = "0원";
+      $("k3d").textContent = "이미 기간이 끝났어요.";
+    } else {
+      $("k3").textContent = won(Math.min(refundA, refundB)) + " ~ " + won(Math.max(refundA, refundB));
+      $("k3d").innerHTML = "할인가 일할 기준 " + won(refundA) + (monthly > 0 ? " · 월 정가 기준 " + won(refundB) : "") + "<br>위약금 10% (" + won(penalty) + ") 포함해 뺐어요.";
+    }
+
+    // KPI 4 일일권 비교
+    if (daypass <= 0 || visits <= 0){
+      $("k4").textContent = "-";
+      $("k4d").textContent = "일일권 가격과 주당 횟수를 넣으면 비교해 드려요.";
+    } else if (waste > 0){
+      $("k4").innerHTML = won(dayTotal) + "<span class='tag no'>" + won(waste) + " 더 냄</span>";
+      $("k4d").innerHTML = "같은 횟수를 일일권으로 갔다면 " + won(dayTotal) + "이면 됐어요.<br>회원권으로 " + won(waste) + "을 더 낸 셈이에요.";
+    } else {
+      $("k4").innerHTML = won(dayTotal) + "<span class='tag ok'>" + won(dayTotal - price) + " 아낌</span>";
+      $("k4d").innerHTML = "일일권으로 갔다면 " + won(dayTotal) + "이 들었을 거예요.<br>회원권 덕분에 " + won(dayTotal - price) + "을 아끼고 있어요.";
+    }
+
+    // 조언
+    var adv = $("advice"), h = $("advh"), a1, a2;
+    if (visits <= 0 || (daypass > 0 && perVisit > daypass)){
+      adv.className = "advice warnbox";
+      h.textContent = "지금은 회원권이 손해예요";
+      a1 = "지금 횟수로는 한 번 갈 때마다 <b>" + (visits > 0 ? won(perVisit) : "결제 금액 전체") + "</b>을 내는 셈이라 일일권보다 비싸요. 주 " + oneDec(breakEvenWeek) + "회 이상 가야 본전이에요.";
+      a2 = "다음에는 장기권 대신 1~3개월권이나 일일권·횟수권으로 시작해서, 실제로 " + Math.ceil(breakEvenWeek) + "회 이상 꾸준히 가는지 확인한 뒤 장기권을 끊는 게 나아요. 이미 결제했다면 남은 기간과 환불액을 비교해 보세요.";
+    } else {
+      adv.className = "advice";
+      h.textContent = "회원권 값을 하고 있어요";
+      a1 = "한 번에 <b>" + won(perVisit) + "</b>로 일일권보다 " + won(daypass - perVisit) + " 싸게 다니고 있어요. 이 페이스면 기간 동안 약 <b>" + won(dayTotal - price) + "</b>을 아끼는 셈이에요.";
+      a2 = "가장 흔한 함정은 3개월 차부터 횟수가 줄어드는 거예요. 주 " + oneDec(breakEvenWeek) + "회 밑으로 떨어지면 그때부터 손해로 바뀌니, 달력에 운동한 날만 체크해 두세요.";
+    }
+    $("adv1").innerHTML = a1; $("adv2").innerHTML = a2;
+
+    // 표
+    var list = [0.5, 1, 1.5, 2, 3, 4, 5], rows = [];
+    for (var i = 0; i < list.length; i++){
+      var w = list[i], tv = w * WEEKS_PER_MONTH * months, pv = price / tv;
+      var cmp = daypass > 0 ? (pv <= daypass ? "<span class='tag ok'>이득</span>" : "<span class='tag no'>손해</span>") : "-";
+      rows.push("<tr" + (Math.abs(w - perweek) < 0.01 ? " class='on'" : "") + "><td>주 " + w + "회</td><td>" + Math.round(tv) + "회</td><td>" + won(pv) + "</td><td>" + cmp + "</td></tr>");
+    }
+    $("tbody").innerHTML = rows.join("");
+
+    $("out").hidden = false;
+    reportHeight();
+  }
+
+  function reportHeight(){
+    if (window.innerWidth < 280) return;
+    var hgt = Math.ceil(document.body.getBoundingClientRect().height);
+    if (hgt < 400 || hgt > 4200) return;
+    try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: "careCalcHeight", height: hgt }, "*"); } catch (e) {}
+  }
+
+  $("go").addEventListener("click", render);
+  ["price","months","perweek","daypass","monthly","used"].forEach(function(id){ $(id).addEventListener("input", render); });
+  window.addEventListener("load", function(){ reportHeight(); setTimeout(reportHeight, 500); });
+  window.addEventListener("resize", reportHeight);
+  render();
+})();
+</script>
+</body>
+</html>
