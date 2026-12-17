@@ -2,7 +2,7 @@
 
 운동에 쓰는 돈이 제값을 하는지 계산하는 정적 웹 계산기 모음입니다. 재테크 프로젝트(`money`), 생활보험 & 환급 사이트(`donghyun8101.github.io`)와는 따로 운영합니다.
 
-- 주소(예정): https://donghyun8101.github.io/fit/
+- 주소(예정): https://donghyun8101.github.io/Fit/
 - 구조: 빌드 없는 HTML + CSS + JS
 
 | 경로 | 내용 | 상태 |
